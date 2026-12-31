@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>วินเนอร์ หมูน้ำจิ้มแจ่ว - สั่งอาหารออนไลน์</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Itim / Mali / Kanit (คล้ายสไตล์น่ารักละมุนแบบ FC Lamoon และรองรับการเรียกใช้ FC Lamoon หากมีในเครื่อง) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ตั้งค่าฟอนต์หลักให้ใช้ FC Lamoon เป็นอันดับแรก ตามด้วย Itim จาก Google Fonts */
+        @font-face {
+            font-family: 'FC Lamoon';
+            src: local('FC Lamoon'), local('FCLamoon-Regular');
+        }
+        body {
+            font-family: 'FC Lamoon', 'Itim', 'Kanit', sans-serif;
+            overflow-x: hidden;
+            background-color: #1a0a00;
+        }
+
+        /* พื้นหลัง Motion Graphic ลูกสี แดง ส้ม เหลือง วิ่งวนสมูทๆ */
+        .motion-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            z-index: -1;
+            background: linear-gradient(135deg, #2b0900 0%, #1a0500 100%);
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.75;
+            animation: floatSmooth 18s infinite ease-in-out alternate;
+        }
+
+        .blob-red {
+            width: 45vw;
+            height: 45vw;
+            min-width: 280px;
+            min-height: 280px;
+            background: radial-gradient(circle, #ff1e1e 0%, #b30000 100%);
+            top: -10%;
+            left: -10%;
+            animation-duration: 16s;
+        }
+
+        .blob-orange {
+            width: 50vw;
+            height: 50vw;
+            min-width: 300px;
+            min-height: 300px;
+            background: radial-gradient(circle, #ff7b00 0%, #ff4500 100%);
+            bottom: -15%;
+            right: -10%;
+            animation-duration: 20s;
+            animation-delay: -5s;
+        }
+
+        .blob-yellow {
+            width: 40vw;
+            height: 40vw;
+            min-width: 250px;
+            min-height: 250px;
+            background: radial-gradient(circle, #ffe600 0%, #ffaa00 100%);
+            top: 30%;
+            left: 30%;
+            animation-duration: 22s;
+            animation-delay: -8s;
+        }
+
+        .blob-red-2 {
+            width: 35vw;
+            height: 35vw;
+            min-width: 220px;
+            min-height: 220px;
+            background: radial-gradient(circle, #ff3300 0%, #cc0000 100%);
+            bottom: 20%;
+            left: -5%;
+            animation-duration: 19s;
+            animation-delay: -3s;
+        }
+
+        @keyframes floatSmooth {
+            0% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+            }
+            33% {
+                transform: translate(18vw, 12vh) scale(1.15) rotate(120deg);
+            }
+            66% {
+                transform: translate(-12vw, 22vh) scale(0.9) rotate(240deg);
+            }
+            100% {
+                transform: translate(15vw, -10vh) scale(1.1) rotate(360deg);
+            }
+        }
+
+        /* การ์ดแบบ Glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        /* สไตล์ปุ่มคลิกเลือกเมนู */
+        .btn-lamoon {
+            font-family: 'FC Lamoon', 'Itim', sans-serif;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .btn-lamoon:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 15px 30px rgba(255, 136, 0, 0.5);
+        }
+        .btn-lamoon:active {
+            transform: translateY(1px) scale(0.98);
+        }
+
+        /* แอนิเมชันลอยตัวสำหรับโลโก้ */
+        .logo-float {
+            animation: gentleBounce 4s ease-in-out infinite;
+        }
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* แอนิเมชันเปลี่ยนหน้า */
+        .page-transition {
+            animation: fadeInScale 0.45s ease-out forwards;
+        }
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ซ่อนลูกศรในช่อง input number */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-gray-800 antialiased selection:bg-orange-300 selection:text-black">
+
+    <!-- พื้นหลัง Motion Graphic ลูกสี แดง ส้ม เหลือง -->
+    <div class="motion-bg">
+        <div class="blob blob-red"></div>
+        <div class="blob blob-orange"></div>
+        <div class="blob blob-yellow"></div>
+        <div class="blob blob-red-2"></div>
+    </div>
+
+    <!-- Custom Modal / Toast สำหรับแจ้งเตือนแทน alert() -->
+    <div id="custom-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl transform transition-all scale-95 opacity-0" id="custom-modal-box">
+            <div id="modal-icon" class="w-16 h-16 mx-auto mb-4 rounded-full bg-orange-100 text-orange-500 flex items-center justify-center text-3xl">
+                <i class="fa-solid fa-circle-exclamation"></i>
+            </div>
+            <h3 id="modal-title" class="text-2xl font-bold text-gray-800 mb-2">แจ้งเตือน</h3>
+            <p id="modal-message" class="text-lg text-gray-600 mb-6">กรุณาระบุข้อมูลให้ครบถ้วน</p>
+            <button onclick="closeModal()" class="w-full py-3 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xl transition shadow-lg">
+                ตกลง
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- หน้า 1: หน้าแรก (Landing Page) -->
+    <!-- ========================================== -->
+    <section id="page-home" class="min-h-screen flex flex-col items-center justify-between py-10 px-4 page-transition">
+        <!-- โลโก้ด้านบนกึ่งกลาง -->
+        <div class="w-full flex justify-center mt-4 sm:mt-8">
+            <div class="relative logo-float">
+                <img 
+                    src="Moo Namjim Jaew 1.png" 
+                    alt="โลโก้ วินเนอร์ หมูน้ำจิ้มแจ่ว" 
+                    class="w-60 h-60 sm:w-72 sm:h-72 md:w-80 md:h-80 object-contain drop-shadow-[0_15px_25px_rgba(0,0,0,0.45)]"
+                    onerror="this.src='https://placehold.co/320x320/ff6600/ffffff?text=WINNER+LOGO'"
+                >
+            </div>
+        </div>
+
+        <!-- ปุ่มกลางหน้าจอ สีส้ม ตัวหนังสือสีดำ ฟอนต์ FC Lamoon -->
+        <div class="my-auto flex flex-col items-center gap-4">
+            <button 
+                onclick="navigateTo('page-menu')" 
+                class="btn-lamoon bg-orange-500 hover:bg-orange-400 text-black font-bold text-3xl sm:text-4xl px-10 py-5 rounded-full shadow-[0_10px_25px_rgba(249,115,22,0.55)] border-4 border-orange-300 flex items-center gap-3 cursor-pointer"
+            >
+                <i class="fa-solid fa-utensils text-2xl"></i>
+                <span>คลิกเพื่อเลือกเมนู</span>
+            </button>
+        </div>
+
+        <!-- พื้นที่ว่างด้านล่างเพื่อให้ปุ่มอยู่กึ่งกลางสมดุล -->
+        <div class="h-12 text-white/80 text-lg tracking-wide drop-shadow">
+            น้ำจิ้มสูตรเด็ด ถูกใจคุณ 🔥
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- หน้า 2: หน้าเลือกเมนูและสั่งซื้อ (Menu & Order Page) -->
+    <!-- ========================================== -->
+    <section id="page-menu" class="hidden min-h-screen py-8 px-4 sm:px-6 page-transition">
+        <div class="max-w-3xl mx-auto">
+            <!-- ส่วนหัวพร้อมปุ่มย้อนกลับ -->
+            <div class="flex items-center justify-between mb-6">
+                <button onclick="navigateTo('page-home')" class="flex items-center gap-2 bg-white/90 hover:bg-white text-gray-800 px-4 py-2.5 rounded-2xl shadow-md font-bold text-lg transition">
+                    <i class="fa-solid fa-arrow-left text-orange-500"></i>
+                    <span>กลับหน้าแรก</span>
+                </button>
+                <div class="flex items-center gap-2 bg-white/90 px-4 py-2 rounded-2xl shadow-md">
+                    <img 
+                        src="Moo Namjim Jaew 1.png" 
+                        alt="logo" 
+                        class="w-9 h-9 object-contain"
+                        onerror="this.src='https://placehold.co/40x40/ff6600/ffffff?text=W'"
+                    >
+                    <span class="font-bold text-xl text-orange-600">วินเนอร์ หมูน้ำจิ้มแจ่ว</span>
+                </div>
+            </div>
+
+            <!-- ช่องที่ 1: หัวข้อ เมนู -->
+            <div class="glass-card rounded-3xl p-5 sm:p-8 mb-6">
+                <div class="flex items-center gap-3 mb-5 border-b-2 border-orange-200 pb-3">
+                    <span class="bg-orange-500 text-white w-10 h-10 rounded-xl flex items-center justify-center text-xl shadow">
+                        <i class="fa-solid fa-fire-flame-curved"></i>
+                    </span>
+                    <h2 class="text-3xl font-bold text-gray-800">เมนู</h2>
+                </div>
+
+                <!-- รายการเมนูทั้ง 8 รายการ (สร้างด้วย JS) -->
+                <div id="menu-list" class="space-y-3 sm:space-y-4">
+                    <!-- Dynamic items -->
+                </div>
+
+                <!-- สรุปยอดรวมเบื้องต้น -->
+                <div class="mt-6 pt-4 border-t-2 border-dashed border-orange-300 flex items-center justify-between text-2xl font-bold">
+                    <span class="text-gray-700">ยอดรวมทั้งหมด:</span>
+                    <span class="text-red-600 text-3xl"><span id="total-price">0</span> บาท</span>
+                </div>
+            </div>
+
+            <!-- ช่องที่ 2: ติ๊กเลือกน้ำจิ้ม -->
+            <div class="glass-card rounded-3xl p-5 sm:p-8 mb-6">
+                <div class="flex items-center gap-3 mb-4 border-b-2 border-orange-200 pb-3">
+                    <span class="bg-red-500 text-white w-10 h-10 rounded-xl flex items-center justify-center text-xl shadow">
+                        <i class="fa-solid fa-pepper-hot"></i>
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-800">เลือกน้ำจิ้ม</h2>
+                </div>
+                <p class="text-gray-500 text-lg mb-4">(สามารถเลือกได้มากกว่า 1 อย่าง)</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <label class="flex items-center gap-3 p-4 rounded-2xl border-2 border-orange-200 bg-orange-50/60 hover:bg-orange-100 cursor-pointer transition select-none">
+                        <input type="checkbox" name="sauce" value="น้ำจิ้มมะขาม" class="w-6 h-6 accent-orange-500 rounded cursor-pointer">
+                        <span class="text-2xl font-semibold text-gray-800">1. น้ำจิ้มมะขาม</span>
+                    </label>
+                    <label class="flex items-center gap-3 p-4 rounded-2xl border-2 border-green-200 bg-green-50/60 hover:bg-green-100 cursor-pointer transition select-none">
+                        <input type="checkbox" name="sauce" value="น้ำจิ้มซีฟู้ด" class="w-6 h-6 accent-green-600 rounded cursor-pointer">
+                        <span class="text-2xl font-semibold text-gray-800">2. น้ำจิ้มซีฟู้ด</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- ช่องที่ 3: ข้อมูลจัดส่ง -->
+            <div class="glass-card rounded-3xl p-5 sm:p-8 mb-6">
+                <div class="flex items-center gap-3 mb-5 border-b-2 border-orange-200 pb-3">
+                    <span class="bg-yellow-500 text-white w-10 h-10 rounded-xl flex items-center justify-center text-xl shadow">
+                        <i class="fa-solid fa-motorcycle"></i>
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-800">ข้อมูลจัดส่ง</h2>
+                </div>
+                <div class="space-y-4">
+                    <div>
+                        <label for="customer-name" class="block text-xl font-bold text-gray-700 mb-1.5">
+                            1. ชื่อลูกค้า <span class="text-red-500">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="customer-name" 
+                            placeholder="กรอกชื่อ-นามสกุล หรือชื่อเล่น" 
+                            class="w-full px-4 py-3.5 text-xl rounded-2xl border-2 border-gray-300 focus:border-orange-500 focus:ring-4 focus:ring-orange-200 outline-none transition bg-white"
+                        >
+                    </div>
+                    <div>
+                        <label for="delivery-address" class="block text-xl font-bold text-gray-700 mb-1.5">
+                            2. สถานที่จัดส่ง <span class="text-red-500">*</span>
+                        </label>
+                        <textarea 
+                            id="delivery-address" 
+                            rows="3" 
+                            placeholder="กรอกบ้านเลขที่, ห้อง, อาคาร หรือจุดสังเกตที่ชัดเจน" 
+                            class="w-full px-4 py-3.5 text-xl rounded-2xl border-2 border-gray-300 focus:border-orange-500 focus:ring-4 focus:ring-orange-200 outline-none transition bg-white"
+                        ></textarea>
+                    </div>
+                    <div>
+                        <label for="order-note" class="block text-xl font-bold text-gray-700 mb-1.5">
+                            3. หมายเหตุ <span class="text-gray-400 text-lg font-normal">(*ไม่จำเป็นต้องใส่)</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="order-note" 
+                            placeholder="เช่น ไม่ใส่ผักชี, แยกน้ำจิ้ม, เผ็ดน้อย" 
+                            class="w-full px-4 py-3.5 text-xl rounded-2xl border-2 border-gray-300 focus:border-orange-500 focus:ring-4 focus:ring-orange-200 outline-none transition bg-white"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <!-- ช่องที่ 4: ช่องทางชำระเงิน -->
+            <div class="glass-card rounded-3xl p-5 sm:p-8 mb-8">
+                <div class="flex items-center gap-3 mb-5 border-b-2 border-orange-200 pb-3">
+                    <span class="bg-green-600 text-white w-10 h-10 rounded-xl flex items-center justify-center text-xl shadow">
+                        <i class="fa-solid fa-wallet"></i>
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-800">ช่องทางชำระเงิน</h2>
+                </div>
+
+                <div class="space-y-3">
+                    <label class="flex items-center gap-3 p-4 rounded-2xl border-2 border-gray-200 bg-white hover:border-orange-400 cursor-pointer transition select-none">
+                        <input type="radio" name="payment" value="cash" checked onchange="toggleBankDetails()" class="w-6 h-6 accent-orange-500 cursor-pointer">
+                        <span class="text-2xl font-semibold text-gray-800">1. ชำระเงินสด (Cash Payment)</span>
+                    </label>
+                    <label class="flex items-center gap-3 p-4 rounded-2xl border-2 border-gray-200 bg-white hover:border-green-500 cursor-pointer transition select-none">
+                        <input type="radio" name="payment" value="bank" onchange="toggleBankDetails()" class="w-6 h-6 accent-green-600 cursor-pointer">
+                        <span class="text-2xl font-semibold text-gray-800">2. ชำระผ่านธนาคาร (Bank Transfer)</span>
+                    </label>
+                </div>
+
+                <!-- รายละเอียดบัญชีธนาคาร (แสดงเมื่อเลือกชำระผ่านธนาคาร) -->
+                <div id="bank-details" class="hidden mt-5 p-5 rounded-2xl bg-green-50 border-2 border-green-300 space-y-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-12 h-12 rounded-xl bg-green-600 text-white flex items-center justify-center text-2xl shrink-0 shadow">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="text-xl text-gray-700">ธนาคารกสิกรไทย</div>
+                            <div class="flex flex-wrap items-center gap-2 mt-1">
+                                <span id="account-number" class="text-2xl sm:text-3xl font-bold text-green-700 tracking-wide">04-5125-2437</span>
+                                <button type="button" onclick="copyAccountNumber()" class="text-sm bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded-full transition flex items-center gap-1">
+                                    <i class="fa-regular fa-copy"></i> คัดลอก
+                                </button>
+                            </div>
+                            <div class="text-xl text-gray-800 mt-1">ชื่อ: <span class="font-semibold">ณิชา จิตต์สุภา</span></div>
+                        </div>
+                    </div>
+
+                    <!-- ช่องแนบสลิปหลักฐานการโอนเงิน -->
+                    <div class="pt-3 border-t border-green-200">
+                        <label for="slip-upload" class="block text-xl font-bold text-gray-800 mb-2">
+                            <i class="fa-solid fa-file-invoice-dollar text-green-600 mr-1"></i> แนบสลิปหลักฐานการโอนเงิน
+                        </label>
+                        <input 
+                            type="file" 
+                            id="slip-upload" 
+                            accept="image/*" 
+                            onchange="previewSlip(event)"
+                            class="block w-full text-lg text-gray-600 file:mr-4 file:py-2.5 file:px-5 file:rounded-xl file:border-0 file:text-lg file:font-bold file:bg-green-600 file:text-white hover:file:bg-green-700 file:cursor-pointer cursor-pointer bg-white rounded-xl border border-green-300 p-2"
+                        >
+                        <!-- ตัวอย่างรูปสลิป -->
+                        <div id="slip-preview-container" class="hidden mt-3">
+                            <img id="slip-preview" src="" alt="ตัวอย่างสลิป" class="max-h-56 rounded-xl border-2 border-green-300 shadow-sm">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ปุ่มสั่งซื้อสีเขียวด้านล่างสุด -->
+            <div class="pb-10">
+                <button 
+                    type="button"
+                    onclick="submitOrder()" 
+                    class="w-full py-5 rounded-3xl bg-gradient-to-r from-green-600 to-green-500 hover:from-green-500 hover:to-green-400 text-white font-bold text-3xl shadow-[0_12px_25px_rgba(22,163,74,0.45)] border-2 border-green-300 transition transform hover:-translate-y-1 active:translate-y-0 flex items-center justify-center gap-3 cursor-pointer"
+                >
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>สั่งซื้อ</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- หน้า 3: หน้าขอบคุณคำสั่งซื้อ (Thank You Page) -->
+    <!-- ========================================== -->
+    <section id="page-thankyou" class="hidden min-h-screen flex items-center justify-center px-4 py-10 page-transition">
+        <div class="glass-card rounded-3xl p-8 sm:p-12 max-w-lg w-full text-center">
+            <div class="w-24 h-24 mx-auto mb-6 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-5xl shadow-inner animate-bounce">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h1 class="text-4xl sm:text-5xl font-bold text-green-700 mb-3">ขอขอบคุณคำสั่งซื้อ</h1>
+            <p class="text-2xl text-gray-700 mb-6">ทางร้านได้รับออเดอร์ของคุณเรียบร้อยแล้ว<br>กำลังเตรียมความอร่อยให้คุณครับ! 🔥</p>
+            
+            <!-- สรุปออเดอร์ย่อ -->
+            <div id="order-summary-box" class="bg-orange-50 rounded-2xl p-5 text-left text-xl text-gray-800 mb-8 border border-orange-200 space-y-2">
+                <!-- เติมข้อมูลสรุปผ่าน JS -->
+            </div>
+
+            <button 
+                onclick="resetAndGoHome()" 
+                class="w-full py-4 rounded-2xl bg-orange-500 hover:bg-orange-600 text-black font-bold text-2xl shadow-lg transition flex items-center justify-center gap-2 cursor-pointer"
+            >
+                <i class="fa-solid fa-house"></i>
+                <span>กลับไปหน้าแรก</span>
+            </button>
+        </div>
+    </section>
+
+    <script>
+        // ข้อมูลรายการอาหารทั้งหมด 8 รายการ
+        const menuItems = [
+            { id: 1, name: 'หมูย่างราดน้ำจิ้มแจ่ว', price: 10, unit: 'ไม้' },
+            { id: 2, name: 'ลูกชิ้นเอ็นเนื้อ', price: 5, unit: 'ไม้' },
+            { id: 3, name: 'ลูกชิ้นปลาระเบิด', price: 20, unit: '1 ชุด' },
+            { id: 4, name: 'ไส้กรอกชีส', price: 5, unit: 'ไม้' },
+            { id: 5, name: 'ไส้กรอกหนังกรอบ', price: 5, unit: 'ไม้' },
+            { id: 6, name: 'เต้าหู้ปลา', price: 5, unit: 'ไม้' },
+            { id: 7, name: 'ปอเปี๊ยะทอด', price: 20, unit: '1 ชุด' },
+            { id: 8, name: 'ปูอัด', price: 5, unit: 'ไม้' }
+        ];
+
+        // เก็บจำนวนของแต่ละรายการ
+        let quantities = {};
+
+        // เริ่มต้นสร้างหน้าจอเมื่อโหลดเสร็จ
+        window.onload = function () {
+            renderMenu();
+        };
+
+        // ฟังก์ชันสร้างรายการเมนูบนหน้าเว็บ
+        function renderMenu() {
+            const container = document.getElementById('menu-list');
+            container.innerHTML = '';
+
+            menuItems.forEach((item, index) => {
+                if (quantities[item.id] === undefined) {
+                    quantities[item.id] = 0;
+                }
+
+                const row = document.createElement('div');
+                row.className = 'flex flex-col gap-2.5 p-3.5 sm:p-4 rounded-2xl bg-white border border-orange-100 shadow-sm hover:shadow-md transition';
+                row.innerHTML = `
+                    <div class="w-full text-xl sm:text-2xl font-bold text-gray-800 leading-snug">
+                        ${index + 1}. ${item.name}
+                    </div>
+                    <div class="flex items-center justify-between gap-3 pt-1">
+                        <div class="text-lg sm:text-xl text-orange-600 font-semibold">ราคา ${item.price} บาท/${item.unit}</div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" onclick="changeQty(${item.id}, -1)" class="w-10 h-10 rounded-xl bg-red-100 hover:bg-red-200 text-red-600 font-bold text-2xl flex items-center justify-center transition active:scale-90 cursor-pointer">
+                                -
+                            </button>
+                            <input 
+                                type="number" 
+                                id="qty-${item.id}" 
+                                value="${quantities[item.id]}" 
+                                min="0" 
+                                onchange="setQty(${item.id}, this.value)"
+                                class="w-12 sm:w-14 h-10 text-center text-2xl font-bold border-2 border-gray-200 rounded-xl focus:border-orange-500 outline-none"
+                            >
+                            <button type="button" onclick="changeQty(${item.id}, 1)" class="w-10 h-10 rounded-xl bg-green-100 hover:bg-green-200 text-green-600 font-bold text-2xl flex items-center justify-center transition active:scale-90 cursor-pointer">
+                                +
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+            calculateTotal();
+        }
+
+        // ฟังก์ชันเพิ่ม/ลดจำนวน
+        function changeQty(id, delta) {
+            const nextVal = Math.max(0, (quantities[id] || 0) + delta);
+            quantities[id] = nextVal;
+            document.getElementById(`qty-${id}`).value = nextVal;
+            calculateTotal();
+        }
+
+        // ฟังก์ชันกรอกจำนวนโดยตรง
+        function setQty(id, value) {
+            let num = parseInt(value, 10);
+            if (isNaN(num) || num < 0) num = 0;
+            quantities[id] = num;
+            document.getElementById(`qty-${id}`).value = num;
+            calculateTotal();
+        }
+
+        // คำนวณราคารวมทั้งหมด
+        function calculateTotal() {
+            let total = 0;
+            menuItems.forEach(item => {
+                total += (quantities[item.id] || 0) * item.price;
+            });
+            document.getElementById('total-price').textContent = total.toLocaleString();
+            return total;
+        }
+
+        // เปลี่ยนหน้าจอ (Single Page Application)
+        function navigateTo(pageId) {
+            const pages = ['page-home', 'page-menu', 'page-thankyou'];
+            pages.forEach(id => {
+                const el = document.getElementById(id);
+                if (id === pageId) {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // แสดง/ซ่อน ข้อมูลบัญชีธนาคาร
+        function toggleBankDetails() {
+            const selected = document.querySelector('input[name="payment"]:checked').value;
+            const bankDetails = document.getElementById('bank-details');
+            if (selected === 'bank') {
+                bankDetails.classList.remove('hidden');
+            } else {
+                bankDetails.classList.add('hidden');
+            }
+        }
+
+        // คัดลอกเลขบัญชี (ใช้ execCommand เพื่อรองรับ iFrame)
+        function copyAccountNumber() {
+            const text = '0451252437';
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showModal('คัดลอกสำเร็จ', 'คัดลอกเลขบัญชี 04-5125-2437 เรียบร้อยแล้ว', 'success');
+        }
+
+        // แสดงตัวอย่างสลิปที่อัปโหลด
+        function previewSlip(event) {
+            const file = event.target.files[0];
+            const container = document.getElementById('slip-preview-container');
+            const img = document.getElementById('slip-preview');
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    img.src = e.target.result;
+                    container.classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            } else {
+                container.classList.add('hidden');
+            }
+        }
+
+        // ฟังก์ชันตรวจสอบและส่งคำสั่งซื้อ
+        function submitOrder() {
+            const total = calculateTotal();
+            if (total === 0) {
+                showModal('ยังไม่ได้เลือกเมนู', 'กรุณาเลือกเมนูอาหารอย่างน้อย 1 รายการครับ');
+                return;
+            }
+
+            const name = document.getElementById('customer-name').value.trim();
+            const address = document.getElementById('delivery-address').value.trim();
+            if (!name) {
+                showModal('กรอกข้อมูลไม่ครบ', 'กรุณากรอกชื่อลูกค้าด้วยครับ');
+                return;
+            }
+            if (!address) {
+                showModal('กรอกข้อมูลไม่ครบ', 'กรุณากรอกสถานที่จัดส่งด้วยครับ');
+                return;
+            }
+
+            const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+            const slipInput = document.getElementById('slip-upload');
+            if (paymentMethod === 'bank' && slipInput.files.length === 0) {
+                showModal('กรุณาแนบสลิป', 'หากเลือกชำระผ่านธนาคาร กรุณาแนบสลิปหลักฐานการโอนเงินครับ');
+                return;
+            }
+
+            // ดึงน้ำจิ้มที่เลือก
+            const sauces = Array.from(document.querySelectorAll('input[name="sauce"]:checked')).map(el => el.value);
+            const note = document.getElementById('order-note').value.trim();
+
+            // สร้างข้อความสรุปออเดอร์ในหน้าขอบคุณ
+            const summaryBox = document.getElementById('order-summary-box');
+            const paymentText = paymentMethod === 'bank' ? 'ชำระผ่านธนาคาร (แนบสลิปแล้ว)' : 'ชำระเงินสด';
+            summaryBox.innerHTML = `
+                <div><strong>ผู้สั่ง:</strong> ${name}</div>
+                <div><strong>สถานที่จัดส่ง:</strong> ${address}</div>
+                ${sauces.length > 0 ? `<div><strong>น้ำจิ้ม:</strong> ${sauces.join(', ')}</div>` : ''}
+                ${note ? `<div><strong>หมายเหตุ:</strong> ${note}</div>` : ''}
+                <div><strong>การชำระเงิน:</strong> ${paymentText}</div>
+                <div class="pt-2 border-t border-orange-200 text-2xl font-bold text-red-600">ยอดรวม: ${total.toLocaleString()} บาท</div>
+            `;
+
+            navigateTo('page-thankyou');
+        }
+
+        // รีเซ็ตข้อมูลและกลับหน้าแรก
+        function resetAndGoHome() {
+            menuItems.forEach(item => quantities[item.id] = 0);
+            renderMenu();
+            document.getElementById('customer-name').value = '';
+            document.getElementById('delivery-address').value = '';
+            document.getElementById('order-note').value = '';
+            document.querySelectorAll('input[name="sauce"]').forEach(el => el.checked = false);
+            document.querySelector('input[name="payment"][value="cash"]').checked = true;
+            document.getElementById('slip-upload').value = '';
+            document.getElementById('slip-preview-container').classList.add('hidden');
+            toggleBankDetails();
+            navigateTo('page-home');
+        }
+
+        // แสดง Custom Modal แทน alert()
+        function showModal(title, message, type = 'warning') {
+            const modal = document.getElementById('custom-modal');
+            const box = document.getElementById('custom-modal-box');
+            const icon = document.getElementById('modal-icon');
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+
+            if (type === 'success') {
+                icon.className = 'w-16 h-16 mx-auto mb-4 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-3xl';
+                icon.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+            } else {
+                icon.className = 'w-16 h-16 mx-auto mb-4 rounded-full bg-orange-100 text-orange-500 flex items-center justify-center text-3xl';
+                icon.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i>';
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                box.classList.remove('scale-95', 'opacity-0');
+                box.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            const box = document.getElementById('custom-modal-box');
+            box.classList.remove('scale-100', 'opacity-100');
+            box.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 200);
+        }
+    </script>
+</body>
+</html>
