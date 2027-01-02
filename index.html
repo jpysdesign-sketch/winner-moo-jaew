@@ -21,7 +21,7 @@
         body {
             font-family: 'FC Lamoon', 'Itim', 'Kanit', sans-serif;
             overflow-x: hidden;
-            background-color: #1a0a00;
+            background-color: #2a0600;
         }
 
         /* พื้นหลัง Motion Graphic ลูกสี แดง ส้ม เหลือง วิ่งวนสมูทๆ */
@@ -33,77 +33,187 @@
             height: 100vh;
             overflow: hidden;
             z-index: -1;
-            background: linear-gradient(135deg, #2b0900 0%, #1a0500 100%);
+            background: linear-gradient(135deg, #4a0404 0%, #8f1d00 50%, #3d0800 100%);
         }
 
         .blob {
             position: absolute;
             border-radius: 50%;
-            filter: blur(70px);
-            opacity: 0.75;
-            animation: floatSmooth 18s infinite ease-in-out alternate;
+            filter: blur(80px);
+            opacity: 0.85;
+            mix-blend-mode: screen;
+            will-change: transform, opacity;
+            animation-iteration-count: infinite;
+            animation-timing-function: ease-in-out;
         }
 
         .blob-red {
-            width: 45vw;
+            width: 58vw;
             height: 45vw;
-            min-width: 280px;
-            min-height: 280px;
-            background: radial-gradient(circle, #ff1e1e 0%, #b30000 100%);
-            top: -10%;
-            left: -10%;
-            animation-duration: 16s;
+            min-width: 320px;
+            min-height: 240px;
+            background: radial-gradient(circle, #ff1e1e 0%, #b30000 55%, transparent 100%);
+            top: 5%;
+            left: -20%;
+            animation-name: waveRed;
+            animation-duration: 14s;
         }
 
         .blob-orange {
-            width: 50vw;
-            height: 50vw;
-            min-width: 300px;
-            min-height: 300px;
-            background: radial-gradient(circle, #ff7b00 0%, #ff4500 100%);
-            bottom: -15%;
-            right: -10%;
-            animation-duration: 20s;
-            animation-delay: -5s;
+            width: 62vw;
+            height: 48vw;
+            min-width: 340px;
+            min-height: 260px;
+            background: radial-gradient(circle, #ff7b00 0%, #cc3d00 55%, transparent 100%);
+            top: 32%;
+            right: -20%;
+            animation-name: waveOrange;
+            animation-duration: 16s;
+            opacity: 0.9;
         }
 
         .blob-yellow {
-            width: 40vw;
+            width: 50vw;
             height: 40vw;
-            min-width: 250px;
-            min-height: 250px;
-            background: radial-gradient(circle, #ffe600 0%, #ffaa00 100%);
-            top: 30%;
-            left: 30%;
-            animation-duration: 22s;
-            animation-delay: -8s;
+            min-width: 260px;
+            min-height: 220px;
+            background: radial-gradient(circle, #ffe600 0%, #ff9900 55%, transparent 100%);
+            bottom: 5%;
+            left: -10%;
+            animation-name: waveYellow;
+            animation-duration: 15s;
+            opacity: 0.8;
         }
 
-        .blob-red-2 {
-            width: 35vw;
-            height: 35vw;
-            min-width: 220px;
+        .blob-orange-2 {
+            width: 54vw;
+            height: 42vw;
+            min-width: 280px;
             min-height: 220px;
-            background: radial-gradient(circle, #ff3300 0%, #cc0000 100%);
-            bottom: 20%;
-            left: -5%;
-            animation-duration: 19s;
+            background: radial-gradient(circle, #ff4d00 0%, #991a00 55%, transparent 100%);
+            top: 55%;
+            right: -15%;
+            animation-name: waveOrange2;
+            animation-duration: 18s;
+        }
+
+        /* แสง Flare สาดมาจากขอบจอ */
+        .edge-flare-left {
+            position: absolute;
+            top: -10%;
+            left: -20%;
+            width: 55vw;
+            height: 75vh;
+            background: radial-gradient(ellipse at left center, rgba(255, 245, 190, 0.85) 0%, rgba(255, 190, 50, 0.45) 28%, rgba(255, 90, 0, 0.18) 55%, transparent 75%);
+            filter: blur(22px);
+            mix-blend-mode: screen;
+            pointer-events: none;
+            animation: edgeFlarePulseLeft 8s infinite ease-in-out alternate;
+        }
+
+        .edge-flare-right {
+            position: absolute;
+            bottom: -10%;
+            right: -20%;
+            width: 55vw;
+            height: 75vh;
+            background: radial-gradient(ellipse at right center, rgba(255, 235, 160, 0.8) 0%, rgba(255, 150, 30, 0.45) 30%, rgba(255, 45, 0, 0.18) 55%, transparent 75%);
+            filter: blur(22px);
+            mix-blend-mode: screen;
+            pointer-events: none;
+            animation: edgeFlarePulseRight 10s infinite ease-in-out alternate;
             animation-delay: -3s;
         }
 
-        @keyframes floatSmooth {
+        .edge-flare-top {
+            position: absolute;
+            top: -25%;
+            left: 20%;
+            width: 60vw;
+            height: 45vh;
+            background: radial-gradient(ellipse at top center, rgba(255, 250, 220, 0.75) 0%, rgba(255, 180, 30, 0.3) 40%, transparent 70%);
+            filter: blur(25px);
+            mix-blend-mode: screen;
+            pointer-events: none;
+            animation: edgeFlarePulseTop 12s infinite ease-in-out alternate;
+        }
+
+        @keyframes edgeFlarePulseLeft {
             0% {
-                transform: translate(0, 0) scale(1) rotate(0deg);
+                opacity: 0.35;
+                transform: translateY(0) scale(0.95);
             }
-            33% {
-                transform: translate(18vw, 12vh) scale(1.15) rotate(120deg);
-            }
-            66% {
-                transform: translate(-12vw, 22vh) scale(0.9) rotate(240deg);
+            50% {
+                opacity: 0.9;
+                transform: translateY(8vh) scale(1.1);
             }
             100% {
-                transform: translate(15vw, -10vh) scale(1.1) rotate(360deg);
+                opacity: 0.45;
+                transform: translateY(-4vh) scale(1);
             }
+        }
+
+        @keyframes edgeFlarePulseRight {
+            0% {
+                opacity: 0.4;
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                opacity: 0.85;
+                transform: translateY(-10vh) scale(1.15);
+            }
+            100% {
+                opacity: 0.3;
+                transform: translateY(4vh) scale(0.95);
+            }
+        }
+
+        @keyframes edgeFlarePulseTop {
+            0% {
+                opacity: 0.3;
+                transform: translateX(-10vw) scale(0.95);
+            }
+            50% {
+                opacity: 0.75;
+                transform: translateX(10vw) scale(1.1);
+            }
+            100% {
+                opacity: 0.3;
+                transform: translateX(-10vw) scale(0.95);
+            }
+        }
+
+        /* แอนิเมชันลูกสีวิ่งโค้งคล้ายคลื่น (Wave Motion) */
+        @keyframes waveRed {
+            0%   { transform: translate(0, 0) scale(1); }
+            25%  { transform: translate(28vw, -12vh) scale(1.12); }
+            50%  { transform: translate(65vw, 10vh) scale(1.05); }
+            75%  { transform: translate(28vw, 16vh) scale(1.15); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+
+        @keyframes waveOrange {
+            0%   { transform: translate(0, 0) scale(1.05); }
+            25%  { transform: translate(-30vw, 14vh) scale(0.95); }
+            50%  { transform: translate(-65vw, -10vh) scale(1.18); }
+            75%  { transform: translate(-30vw, -16vh) scale(1.05); }
+            100% { transform: translate(0, 0) scale(1.05); }
+        }
+
+        @keyframes waveYellow {
+            0%   { transform: translate(0, 0) scale(1); }
+            25%  { transform: translate(25vw, -18vh) scale(1.15); }
+            50%  { transform: translate(60vw, 8vh) scale(0.95); }
+            75%  { transform: translate(25vw, -10vh) scale(1.2); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+
+        @keyframes waveOrange2 {
+            0%   { transform: translate(0, 0) scale(0.95); }
+            25%  { transform: translate(-25vw, -16vh) scale(1.15); }
+            50%  { transform: translate(-62vw, 12vh) scale(1.05); }
+            75%  { transform: translate(-25vw, 18vh) scale(0.98); }
+            100% { transform: translate(0, 0) scale(0.95); }
         }
 
         /* การ์ดแบบ Glassmorphism */
@@ -163,14 +273,15 @@
         }
     </style>
 </head>
-<body class="min-h-screen text-gray-800 antialiased selection:bg-orange-300 selection:text-black">
-
-    <!-- พื้นหลัง Motion Graphic ลูกสี แดง ส้ม เหลือง -->
+    <!-- พื้นหลัง Motion Graphic ลูกสี แดง ส้ม เหลือง และแสง Flare สาดจากขอบจอ -->
     <div class="motion-bg">
         <div class="blob blob-red"></div>
         <div class="blob blob-orange"></div>
         <div class="blob blob-yellow"></div>
-        <div class="blob blob-red-2"></div>
+        <div class="blob blob-orange-2"></div>
+        <div class="edge-flare-left"></div>
+        <div class="edge-flare-right"></div>
+        <div class="edge-flare-top"></div>
     </div>
 
     <!-- Custom Modal / Toast สำหรับแจ้งเตือนแทน alert() -->
@@ -264,14 +375,13 @@
             </div>
 
             <!-- ช่องที่ 2: ติ๊กเลือกน้ำจิ้ม -->
-            <div class="glass-card rounded-3xl p-5 sm:p-8 mb-6">
+            <div id="sauce-section" class="glass-card rounded-3xl p-5 sm:p-8 mb-6">
                 <div class="flex items-center gap-3 mb-4 border-b-2 border-orange-200 pb-3">
                     <span class="bg-red-500 text-white w-10 h-10 rounded-xl flex items-center justify-center text-xl shadow">
                         <i class="fa-solid fa-pepper-hot"></i>
                     </span>
                     <h2 class="text-2xl sm:text-3xl font-bold text-gray-800">เลือกน้ำจิ้ม</h2>
                 </div>
-                <p class="text-gray-500 text-lg mb-4">(สามารถเลือกได้มากกว่า 1 อย่าง)</p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <label class="flex items-center gap-3 p-4 rounded-2xl border-2 border-orange-200 bg-orange-50/60 hover:bg-orange-100 cursor-pointer transition select-none">
                         <input type="checkbox" name="sauce" value="น้ำจิ้มมะขาม" class="w-6 h-6 accent-orange-500 rounded cursor-pointer">
@@ -413,8 +523,32 @@
             <p class="text-2xl text-gray-700 mb-6">ทางร้านได้รับออเดอร์ของคุณเรียบร้อยแล้ว<br>กำลังเตรียมความอร่อยให้คุณครับ! 🔥</p>
             
             <!-- สรุปออเดอร์ย่อ -->
-            <div id="order-summary-box" class="bg-orange-50 rounded-2xl p-5 text-left text-xl text-gray-800 mb-8 border border-orange-200 space-y-2">
+            <div id="order-summary-box" class="bg-orange-50 rounded-2xl p-5 text-left text-xl text-gray-800 mb-6 border border-orange-200 space-y-2">
                 <!-- เติมข้อมูลสรุปผ่าน JS -->
+            </div>
+
+            <!-- หัวข้อเกมเล่นเพื่อคั่นเวลา -->
+            <div class="mb-6 pt-5 border-t-2 border-dashed border-orange-200">
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-2">🎮 เกมเล่นเพื่อคั่นเวลา</h2>
+                <p class="text-lg text-gray-600 mb-4">ระหว่างรอทางร้านเตรียมความอร่อย มาเล่นเกมสนุกๆ กันครับ!</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button 
+                        type="button"
+                        onclick="openGameModal('music')" 
+                        class="py-4 px-4 rounded-2xl bg-gradient-to-br from-indigo-600 to-pink-600 hover:brightness-110 text-white font-bold text-xl shadow-lg transition transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                        <i class="fa-solid fa-music"></i>
+                        <span>เกมทายเพลง</span>
+                    </button>
+                    <button 
+                        type="button"
+                        onclick="openGameModal('quiz')" 
+                        class="py-4 px-4 rounded-2xl bg-gradient-to-br from-purple-600 to-indigo-500 hover:brightness-110 text-white font-bold text-xl shadow-lg transition transform hover:-translate-y-0.5 active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                        <i class="fa-solid fa-brain"></i>
+                        <span>เกมทายปัญหา</span>
+                    </button>
+                </div>
             </div>
 
             <button 
@@ -426,6 +560,26 @@
             </button>
         </div>
     </section>
+
+    <!-- Modal สำหรับเล่นเกมคั่นเวลา -->
+    <div id="game-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-2 sm:p-4">
+        <div class="w-full max-w-2xl h-[90vh] bg-slate-900 rounded-3xl overflow-hidden shadow-2xl flex flex-col border border-white/20">
+            <div class="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-orange-500 to-red-500 text-white shrink-0">
+                <h3 id="game-modal-title" class="text-xl font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-gamepad"></i> <span>เกมคั่นเวลา</span>
+                </h3>
+                <button 
+                    type="button"
+                    onclick="closeGameModal()" 
+                    class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white text-lg transition cursor-pointer"
+                    title="ปิดเกม"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <iframe id="game-iframe" class="w-full flex-1 border-0 bg-slate-900" allow="autoplay"></iframe>
+        </div>
+    </div>
 
     <script>
         // ข้อมูลรายการอาหารทั้งหมด 8 รายการ
@@ -510,7 +664,8 @@
         function calculateTotal() {
             let total = 0;
             menuItems.forEach(item => {
-                total += (quantities[item.id] || 0) * item.price;
+                const qty = quantities[item.id] || 0;
+                total += qty * item.price;
             });
             document.getElementById('total-price').textContent = total.toLocaleString();
             return total;
@@ -663,6 +818,677 @@
                 modal.classList.add('hidden');
                 modal.classList.remove('flex');
             }, 200);
+        }
+
+        // โค้ดเกมที่ 1: เกมทายชื่อเพลง (music_quiz_game.html)
+        const MUSIC_GAME_HTML = `<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>เกมทายเพลงฮิต (Music Quiz Game)</title>
+    <script src="https://cdn.tailwindcss.com"><\/script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Prompt', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+            min-height: 100dvh;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .vinyl-spin {
+            animation: spin-slow 4s linear infinite;
+        }
+        .vinyl-paused {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="text-white flex items-center justify-center p-3 sm:p-6">
+    <audio id="audio-player" preload="auto"></audio>
+    <main class="w-full max-w-md glass-panel rounded-3xl p-5 sm:p-7 relative overflow-hidden">
+        <div class="absolute -top-20 -right-20 w-48 h-48 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-20 -left-20 w-48 h-48 bg-pink-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <header class="text-center mb-5 relative z-10">
+            <div class="inline-flex items-center gap-2 bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-medium px-3 py-1 rounded-full mb-2">
+                <i class="fa-solid fa-music text-pink-400"></i> Music Quiz Realtime
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-white via-indigo-100 to-pink-200 bg-clip-text text-transparent">
+                เกมทายเพลงฮิต
+            </h1>
+        </header>
+        <div id="start-screen" class="space-y-4 relative z-10">
+            <p class="text-center text-slate-300 text-sm">เลือกหมวดหมู่เพลงที่ต้องการเล่น (10 ข้อ/เกม)</p>
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="startGame('thai')" class="col-span-1 bg-gradient-to-br from-rose-500 to-pink-600 hover:brightness-110 active:scale-95 transition-all p-4 rounded-2xl text-left shadow-lg border border-white/10">
+                    <i class="fa-solid fa-microphone-lines text-2xl mb-2 block text-white/90"></i>
+                    <div class="font-semibold text-base">เพลงไทย</div>
+                    <div class="text-[11px] text-white/80">ฮิตติดชาร์ตไทย</div>
+                </button>
+                <button onclick="startGame('inter')" class="col-span-1 bg-gradient-to-br from-blue-500 to-indigo-600 hover:brightness-110 active:scale-95 transition-all p-4 rounded-2xl text-left shadow-lg border border-white/10">
+                    <i class="fa-solid fa-globe text-2xl mb-2 block text-white/90"></i>
+                    <div class="font-semibold text-base">เพลงสากล</div>
+                    <div class="text-[11px] text-white/80">Post Malone & ฮิตโลก</div>
+                </button>
+                <button onclick="startGame('lukthung')" class="col-span-1 bg-gradient-to-br from-amber-500 to-orange-600 hover:brightness-110 active:scale-95 transition-all p-4 rounded-2xl text-left shadow-lg border border-white/10">
+                    <i class="fa-solid fa-guitar text-2xl mb-2 block text-white/90"></i>
+                    <div class="font-semibold text-base">เพลงลูกทุ่ง</div>
+                    <div class="text-[11px] text-white/80">ลูกทุ่ง/อินดี้ไทย</div>
+                </button>
+                <button onclick="startGame('edm')" class="col-span-1 bg-gradient-to-br from-emerald-500 to-teal-600 hover:brightness-110 active:scale-95 transition-all p-4 rounded-2xl text-left shadow-lg border border-white/10">
+                    <i class="fa-solid fa-sliders text-2xl mb-2 block text-white/90"></i>
+                    <div class="font-semibold text-base">เพลง EDM</div>
+                    <div class="text-[11px] text-white/80">Avicii, Garrix, Aoki</div>
+                </button>
+                <button onclick="startGame('all')" class="col-span-2 bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:brightness-110 active:scale-95 transition-all p-4 rounded-2xl flex items-center justify-between shadow-lg border border-white/10">
+                    <div class="text-left">
+                        <div class="font-semibold text-base">รวมทุกหมวดหมู่</div>
+                        <div class="text-xs text-white/80">สุ่มเพลงไทย สากล ลูกทุ่ง EDM</div>
+                    </div>
+                    <i class="fa-solid fa-shuffle text-2xl text-white/90"></i>
+                </button>
+            </div>
+            <div class="bg-slate-900/50 rounded-xl p-3 text-[11px] sm:text-xs text-slate-300 border border-slate-700/50">
+                <p><i class="fa-solid fa-bolt text-yellow-400 mr-1.5"></i><strong>อัปเดตอัตโนมัติ:</strong> เกมจะดึงเพลงฮิตติดชาร์ตล่าสุดจาก iTunes API แบบเรียลไทม์ทุกครั้งที่เริ่มเกม พร้อมเล่นเสียงแท้ 30 วิ (กรุณาเปิดเสียงอุปกรณ์ด้วยนะครับ)</p>
+            </div>
+        </div>
+        <div id="loading-screen" class="hidden py-12 text-center space-y-4 relative z-10">
+            <div class="inline-block w-12 h-12 border-4 border-indigo-400 border-t-transparent rounded-full animate-spin"></div>
+            <p id="loading-text" class="text-indigo-200 font-medium text-sm sm:text-base">กำลังดึงเพลงฮิตติดชาร์ตล่าสุด...</p>
+        </div>
+        <div id="game-screen" class="hidden space-y-4 relative z-10">
+            <div class="flex items-center justify-between text-xs sm:text-sm bg-slate-900/60 px-3.5 py-2 rounded-xl border border-white/5">
+                <span class="text-slate-300">ข้อ <strong id="current-question" class="text-white">1</strong> / <span id="total-questions">10</span></span>
+                <span id="category-badge" class="bg-indigo-500/30 text-indigo-200 px-2.5 py-0.5 rounded-full text-[11px] font-medium">หมวดหมู่</span>
+                <span class="text-amber-300 font-semibold"><i class="fa-solid fa-star mr-1"></i><span id="score">0</span></span>
+            </div>
+            <div class="flex flex-col items-center py-2">
+                <div id="vinyl-disc" class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-tr from-slate-900 via-slate-800 to-slate-900 border-4 border-slate-700 shadow-2xl flex items-center justify-center relative vinyl-spin vinyl-paused">
+                    <div class="w-20 h-20 rounded-full border border-white/10 flex items-center justify-center">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-500 to-indigo-500 flex items-center justify-center shadow-inner">
+                            <div class="w-3 h-3 rounded-full bg-slate-950"></div>
+                        </div>
+                    </div>
+                </div>
+                <p id="player-status" class="text-xs text-indigo-200 mt-3 text-center min-h-[1rem]">พร้อมแล้ว! กดปุ่ม "เล่นเพลง"</p>
+            </div>
+            <div class="flex items-center justify-center gap-3">
+                <button id="play-btn" onclick="togglePlay()" class="flex-1 bg-white text-slate-900 hover:bg-indigo-50 active:scale-95 transition-all font-semibold py-3 px-5 rounded-full shadow-lg flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-play"></i> <span>เล่นเพลง</span>
+                </button>
+                <button onclick="replaySong()" class="w-11 h-11 rounded-full bg-slate-800 hover:bg-slate-700 active:scale-95 transition-all flex items-center justify-center border border-white/10" title="ฟังซ้ำ">
+                    <i class="fa-solid fa-rotate-right text-slate-200"></i>
+                </button>
+            </div>
+            <div id="options-container" class="grid grid-cols-1 gap-2.5 pt-1"></div>
+            <div id="feedback-box" class="hidden rounded-2xl p-3.5 text-center space-y-2.5 border">
+                <p id="feedback-text" class="text-sm font-medium"></p>
+                <button onclick="nextQuestion()" class="w-full bg-indigo-500 hover:bg-indigo-400 active:scale-95 transition-all text-white font-semibold py-2.5 rounded-xl text-sm shadow">
+                    ข้อถัดไป <i class="fa-solid fa-arrow-right ml-1"></i>
+                </button>
+            </div>
+            <button onclick="goHome()" class="w-full text-center text-xs text-slate-400 hover:text-slate-200 pt-1">
+                <i class="fa-solid fa-house mr-1"></i> กลับหน้าแรก
+            </button>
+        </div>
+        <div id="result-screen" class="hidden text-center space-y-5 py-4 relative z-10">
+            <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg">
+                <i class="fa-solid fa-trophy text-4xl text-white"></i>
+            </div>
+            <div>
+                <h2 class="text-2xl font-bold">จบเกมแล้ว!</h2>
+                <p class="text-slate-300 text-sm mt-1">คุณทำคะแนนได้</p>
+                <div class="text-4xl font-bold text-amber-300 mt-2">
+                    <span id="final-score">0</span> <span class="text-xl text-slate-400">/ <span id="final-total">10</span></span>
+                </div>
+                <p id="result-message" class="text-sm text-indigo-200 mt-2"></p>
+            </div>
+            <div class="space-y-2.5">
+                <button onclick="goHome()" class="w-full bg-gradient-to-r from-indigo-500 to-pink-500 hover:brightness-110 active:scale-95 transition-all font-semibold py-3 rounded-2xl shadow-lg">
+                    <i class="fa-solid fa-rotate-left mr-2"></i> เล่นใหม่อีกครั้ง
+                </button>
+            </div>
+        </div>
+    </main>
+    <script>
+        const songDatabase = [
+            { id: 'th1', title: 'ซ่อน(ไม่)หา', artist: 'Jeff Satur', category: 'thai', query: 'ซ่อนไม่หา Jeff Satur' },
+            { id: 'th2', title: 'พี่ชอบหนูที่สุดเลย', artist: 'PONCHET', category: 'thai', query: 'พี่ชอบหนูที่สุดเลย PONCHET' },
+            { id: 'th3', title: 'เลือดกรุ๊ปบี', artist: 'CHRRISSA', category: 'thai', query: 'เลือดกรุ๊ปบี CHRRISSA' },
+            { id: 'th4', title: 'โต๊ะริม', artist: 'NONT TANONT', category: 'thai', query: 'โต๊ะริม NONT TANONT' },
+            { id: 'th5', title: 'ทรงอย่างแบด', artist: 'Paper Planes', category: 'thai', query: 'ทรงอย่างแบด Paper Planes' },
+            { id: 'th6', title: 'พิจารณา', artist: 'Musketers', category: 'thai', query: 'พิจารณา Musketeers' },
+            { id: 'th7', title: 'ดึกแล้วอย่าเพิ่งนอน', artist: 'JMNK', category: 'thai', query: 'ดึกแล้วอย่าเพิ่งนอน' },
+            { id: 'th8', title: 'วาดไว้', artist: 'BOWKYLION', category: 'thai', query: 'วาดไว้ BOWKYLION' },
+            { id: 'th9', title: 'จำเลยรัก', artist: 'F.HERO', category: 'thai', query: 'จำเลยรัก F.HERO' },
+            { id: 'th10', title: 'ดาวหางฮัลเลย์', artist: 'fellow fellow', category: 'thai', query: 'ดาวหางฮัลเลย์ fellow fellow' },
+            { id: 'in1', title: 'Sunflower', artist: 'Post Malone & Swae Lee', category: 'inter', query: 'Sunflower Post Malone' },
+            { id: 'in2', title: 'Circles', artist: 'Post Malone', category: 'inter', query: 'Circles Post Malone' },
+            { id: 'in3', title: 'I Had Some Help', artist: 'Post Malone feat. Morgan Wallen', category: 'inter', query: 'I Had Some Help Post Malone' },
+            { id: 'in4', title: 'rockstar', artist: 'Post Malone feat. 21 Savage', category: 'inter', query: 'rockstar Post Malone' },
+            { id: 'in5', title: 'Blinding Lights', artist: 'The Weeknd', category: 'inter', query: 'Blinding Lights The Weeknd' },
+            { id: 'in6', title: 'Espresso', artist: 'Sabrina Carpenter', category: 'inter', query: 'Espresso Sabrina Carpenter' },
+            { id: 'in7', title: 'Birds of a Feather', artist: 'Billie Eilish', category: 'inter', query: 'Birds of a Feather Billie Eilish' },
+            { id: 'in8', title: 'APT.', artist: 'ROSÉ & Bruno Mars', category: 'inter', query: 'APT ROSE Bruno Mars' },
+            { id: 'in9', title: 'Die With A Smile', artist: 'Lady Gaga & Bruno Mars', category: 'inter', query: 'Die With A Smile Lady Gaga' },
+            { id: 'in10', title: 'Shape of You', artist: 'Ed Sheeran', category: 'inter', query: 'Shape of You Ed Sheeran' },
+            { id: 'lt1', title: 'เมร่อน', artist: 'เอแคลร์ จือปาก', category: 'lukthung', query: 'เมร่อน' },
+            { id: 'lt2', title: 'นะหน้าทอง', artist: 'โจอี้ ภูวศิษฐ์', category: 'lukthung', query: 'นะหน้าทอง โจอี้' },
+            { id: 'lt3', title: 'ผู้สาวขาเลาะ', artist: 'ลำไย ไหทองคำ', category: 'lukthung', query: 'ผู้สาวขาเลาะ ลำไย' },
+            { id: 'lt4', title: 'สิมาฮักหยังตอนนี้', artist: 'ต่าย อรทัย', category: 'lukthung', query: 'สิมาฮักหยังตอนนี้ ต่าย อรทัย' },
+            { id: 'lt5', title: 'รักควรมีสองคน', artist: 'พร จันทพร & เนย ภัสวรรณ', category: 'lukthung', query: 'รักควรมีสองคน' },
+            { id: 'lt6', title: 'เต่างอย', artist: 'จินตหรา พูนลาภ', category: 'lukthung', query: 'เต่างอย จินตหรา' },
+            { id: 'lt7', title: 'ขอใจเธอแลกเบอร์โทร', artist: 'หญิงลี ศรีจุมพล', category: 'lukthung', query: 'ขอใจเธอแลกเบอร์โทร หญิงลี' },
+            { id: 'lt8', title: 'เสี่ยว', artist: 'โจอี้ ภูวศิษฐ์', category: 'lukthung', query: 'เสี่ยว โจอี้ ภูวศิษฐ์' },
+            { id: 'lt9', title: 'กอดเสาเถียง', artist: 'ปรีชา ปัดภัย', category: 'lukthung', query: 'กอดเสาเถียง ปรีชา' },
+            { id: 'lt10', title: 'คำแพง', artist: 'แซ็ค ชุมแพ', category: 'lukthung', query: 'คำแพง แซ็ค ชุมแพ' },
+            { id: 'edm1', title: 'Animals', artist: 'Martin Garrix', category: 'edm', query: 'Animals Martin Garrix' },
+            { id: 'edm2', title: 'Scared to Be Lonely', artist: 'Martin Garrix & Dua Lipa', category: 'edm', query: 'Scared to Be Lonely Martin Garrix' },
+            { id: 'edm3', title: 'Spaceman', artist: 'Hardwell', category: 'edm', query: 'Spaceman Hardwell' },
+            { id: 'edm4', title: 'Wake Me Up', artist: 'Avicii', category: 'edm', query: 'Wake Me Up Avicii' },
+            { id: 'edm5', title: 'Levels', artist: 'Avicii', category: 'edm', query: 'Levels Avicii' },
+            { id: 'edm6', title: 'The Nights', artist: 'Avicii', category: 'edm', query: 'The Nights Avicii' },
+            { id: 'edm7', title: 'Delirious (Boneless)', artist: 'Steve Aoki, Chris Lake & Tujamo', category: 'edm', query: 'Boneless Steve Aoki' },
+            { id: 'edm8', title: 'Pursuit of Happiness (Remix)', artist: 'Kid Cudi & Steve Aoki', category: 'edm', query: 'Pursuit of Happiness Steve Aoki' },
+            { id: 'edm9', title: 'Titanium', artist: 'David Guetta feat. Sia', category: 'edm', query: 'Titanium David Guetta' },
+            { id: 'edm10', title: 'Faded', artist: 'Alan Walker', category: 'edm', query: 'Faded Alan Walker' }
+        ];
+        const categoryNames = { thai: 'เพลงไทย', inter: 'เพลงสากล', lukthung: 'เพลงลูกทุ่ง', edm: 'เพลง EDM', all: 'รวมทุกหมวดหมู่' };
+        const audioPlayer = document.getElementById('audio-player');
+        let currentPreviewUrl = null, currentPool = [], currentQuestions = [], currentQuestionIndex = 0, score = 0, totalQuestions = 10, isAnswered = false, isPlaying = false;
+        async function fetchLiveTrendingSongs(category) {
+            try {
+                let songs = [];
+                if (category === 'thai') {
+                    const res = await fetch('https://itunes.apple.com/th/rss/topsongs/limit=80/json');
+                    const data = await res.json();
+                    const thaiRegex = /[\u0E00-\u0E7F]/; // กรองเฉพาะเพลงที่มีตัวอักษรภาษาไทย
+                    songs = (data.feed?.entry || []).map((item, idx) => ({
+                        id: 'live_th_' + idx + '_' + (item.id?.attributes?.['im:id'] || idx),
+                        title: item['im:name']?.label || 'Unknown',
+                        artist: item['im:artist']?.label || 'Unknown',
+                        category: 'thai',
+                        previewUrl: item.link?.find(l => l.attributes?.type === 'audio/x-m4a')?.attributes?.href || null,
+                        query: (item['im:name']?.label || '') + ' ' + (item['im:artist']?.label || '')
+                    })).filter(s => s.previewUrl && (thaiRegex.test(s.title) || thaiRegex.test(s.artist)));
+                } else if (category === 'inter') {
+                    const res = await fetch('https://itunes.apple.com/us/rss/topsongs/limit=40/json');
+                    const data = await res.json();
+                    songs = (data.feed?.entry || []).map((item, idx) => ({
+                        id: 'live_us_' + idx + '_' + (item.id?.attributes?.['im:id'] || idx),
+                        title: item['im:name']?.label || 'Unknown',
+                        artist: item['im:artist']?.label || 'Unknown',
+                        category: 'inter',
+                        previewUrl: item.link?.find(l => l.attributes?.type === 'audio/x-m4a')?.attributes?.href || null,
+                        query: (item['im:name']?.label || '') + ' ' + (item['im:artist']?.label || '')
+                    })).filter(s => s.previewUrl);
+                } else if (category === 'edm') {
+                    const res = await fetch('https://itunes.apple.com/us/rss/topsongs/limit=40/genre=17/json');
+                    const data = await res.json();
+                    songs = (data.feed?.entry || []).map((item, idx) => ({
+                        id: 'live_edm_' + idx + '_' + (item.id?.attributes?.['im:id'] || idx),
+                        title: item['im:name']?.label || 'Unknown',
+                        artist: item['im:artist']?.label || 'Unknown',
+                        category: 'edm',
+                        previewUrl: item.link?.find(l => l.attributes?.type === 'audio/x-m4a')?.attributes?.href || null,
+                        query: (item['im:name']?.label || '') + ' ' + (item['im:artist']?.label || '')
+                    })).filter(s => s.previewUrl);
+                } else if (category === 'lukthung') {
+                    const keywords = ['ลูกทุ่งฮิต', 'ลูกทุ่งใหม่', 'หมอลำ', 'อินดี้ไทย'];
+                    const kw = keywords[Math.floor(Math.random() * keywords.length)];
+                    const res = await fetch('https://itunes.apple.com/search?term=' + encodeURIComponent(kw) + '&entity=song&limit=30&country=TH');
+                    const data = await res.json();
+                    songs = (data.results || []).filter(r => r.previewUrl).map((r, idx) => ({
+                        id: 'live_lt_' + idx + '_' + r.trackId,
+                        title: r.trackName,
+                        artist: r.artistName,
+                        category: 'lukthung',
+                        previewUrl: r.previewUrl,
+                        query: r.trackName + ' ' + r.artistName
+                    }));
+                }
+                const unique = [], seen = new Set();
+                for (const s of songs) {
+                    const key = s.title.toLowerCase();
+                    if (!seen.has(key)) { seen.add(key); unique.push(s); }
+                }
+                return unique;
+            } catch (err) { return []; }
+        }
+        async function fetchAudioPreview(song) {
+            const statusText = document.getElementById('player-status');
+            currentPreviewUrl = null;
+            audioPlayer.pause();
+            audioPlayer.removeAttribute('src');
+            updatePlayUI(false);
+            if (song.previewUrl) {
+                currentPreviewUrl = song.previewUrl;
+                audioPlayer.src = currentPreviewUrl;
+                audioPlayer.load();
+                statusText.textContent = 'พร้อมแล้ว! กดปุ่ม "เล่นเพลง" เพื่อฟังท่อนฮิต';
+                return;
+            }
+            statusText.textContent = 'กำลังค้นหาตัวอย่างเสียงเพลง...';
+            try {
+                const country = (song.category === 'thai' || song.category === 'lukthung') ? 'TH' : 'US';
+                const res = await fetch('https://itunes.apple.com/search?term=' + encodeURIComponent(song.query) + '&entity=song&limit=1&country=' + country);
+                const data = await res.json();
+                if (data.results && data.results.length > 0 && data.results[0].previewUrl) {
+                    currentPreviewUrl = data.results[0].previewUrl;
+                    audioPlayer.src = currentPreviewUrl;
+                    audioPlayer.load();
+                    statusText.textContent = 'พร้อมแล้ว! กดปุ่ม "เล่นเพลง" เพื่อฟังท่อนฮิต';
+                } else {
+                    statusText.textContent = 'ไม่พบตัวอย่างเสียงเพลงนี้ กรุณาลองกดข้ามหรือตอบเลย';
+                }
+            } catch (e) { statusText.textContent = 'โหลดเสียงไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต'; }
+        }
+        function updatePlayUI(playing) {
+            isPlaying = playing;
+            const playBtn = document.getElementById('play-btn');
+            const vinyl = document.getElementById('vinyl-disc');
+            if (playing) {
+                playBtn.innerHTML = '<i class="fa-solid fa-pause"></i> <span>หยุดชั่วคราว</span>';
+                vinyl.classList.remove('vinyl-paused');
+            } else {
+                playBtn.innerHTML = '<i class="fa-solid fa-play"></i> <span>เล่นเพลง</span>';
+                vinyl.classList.add('vinyl-paused');
+            }
+        }
+        function togglePlay() {
+            if (!currentPreviewUrl) { document.getElementById('player-status').textContent = 'กำลังโหลดเสียงเพลง กรุณารอสักครู่...'; return; }
+            if (isPlaying) { audioPlayer.pause(); updatePlayUI(false); }
+            else {
+                audioPlayer.play().then(() => { updatePlayUI(true); document.getElementById('player-status').textContent = 'กำลังเล่นตัวอย่างเพลง...'; })
+                .catch(() => { document.getElementById('player-status').textContent = 'เบราว์เซอร์บล็อกเสียงอัตโนมัติ กรุณากดเล่นอีกครั้ง'; });
+            }
+        }
+        function replaySong() {
+            if (!currentPreviewUrl) return;
+            audioPlayer.currentTime = 0;
+            audioPlayer.play().then(() => updatePlayUI(true)).catch(() => {});
+        }
+        audioPlayer.addEventListener('ended', () => { updatePlayUI(false); document.getElementById('player-status').textContent = 'จบตัวอย่างเพลงแล้ว กดฟังซ้ำหรือเลือกคำตอบ'; });
+        async function startGame(category) {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('loading-screen').classList.remove('hidden');
+            let pool = [];
+            if (category === 'all') {
+                const [th, inter, lt, edm] = await Promise.all([
+                    fetchLiveTrendingSongs('thai'), fetchLiveTrendingSongs('inter'), fetchLiveTrendingSongs('lukthung'), fetchLiveTrendingSongs('edm')
+                ]);
+                pool = [...th, ...inter, ...lt, ...edm];
+            } else { pool = await fetchLiveTrendingSongs(category); }
+            const fallbackPool = category === 'all' ? [...songDatabase] : songDatabase.filter(s => s.category === category);
+            if (pool.length < 10) pool = [...pool, ...fallbackPool];
+            currentPool = pool;
+            const shuffled = [...pool].sort(() => Math.random() - 0.5);
+            totalQuestions = Math.min(10, shuffled.length);
+            currentQuestions = shuffled.slice(0, totalQuestions);
+            currentQuestionIndex = 0; score = 0;
+            document.getElementById('score').textContent = score;
+            document.getElementById('total-questions').textContent = totalQuestions;
+            document.getElementById('loading-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+            loadQuestion();
+        }
+        function loadQuestion() {
+            isAnswered = false;
+            const currentSong = currentQuestions[currentQuestionIndex];
+            document.getElementById('current-question').textContent = currentQuestionIndex + 1;
+            document.getElementById('category-badge').textContent = categoryNames[currentSong.category] || 'ทั่วไป';
+            document.getElementById('feedback-box').classList.add('hidden');
+            fetchAudioPreview(currentSong);
+            let sameCategorySongs = currentPool.filter(s => s.category === currentSong.category && s.id !== currentSong.id);
+            if (sameCategorySongs.length < 3) {
+                sameCategorySongs = [...sameCategorySongs, ...songDatabase.filter(s => s.category === currentSong.category && s.id !== currentSong.id)];
+            }
+            sameCategorySongs.sort(() => Math.random() - 0.5);
+            const options = [currentSong, ...sameCategorySongs.slice(0, 3)].sort(() => Math.random() - 0.5);
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn w-full bg-slate-800/80 hover:bg-slate-700 active:scale-[0.98] transition-all text-left px-4 py-3 rounded-xl border border-white/10 text-sm font-medium';
+                btn.innerHTML = '<div class="truncate">' + opt.title + '</div><div class="text-[11px] text-slate-400 truncate">' + opt.artist + '</div>';
+                btn.onclick = () => selectAnswer(opt.id, currentSong, btn);
+                container.appendChild(btn);
+            });
+        }
+        function selectAnswer(selectedId, correctSong, clickedBtn) {
+            if (isAnswered) return;
+            isAnswered = true;
+            document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+            const feedbackBox = document.getElementById('feedback-box');
+            const feedbackText = document.getElementById('feedback-text');
+            feedbackBox.classList.remove('hidden', 'bg-emerald-500/20', 'border-emerald-400/40', 'bg-rose-500/20', 'border-rose-400/40');
+            if (selectedId === correctSong.id) {
+                score++;
+                document.getElementById('score').textContent = score;
+                clickedBtn.classList.remove('bg-slate-800/80', 'border-white/10');
+                clickedBtn.classList.add('bg-emerald-600/80', 'border-emerald-300');
+                feedbackBox.classList.add('bg-emerald-500/20', 'border-emerald-400/40');
+                feedbackText.innerHTML = '<span class="text-emerald-300"><i class="fa-solid fa-circle-check mr-1"></i>ถูกต้อง!</span> "' + correctSong.title + '" - ' + correctSong.artist;
+            } else {
+                clickedBtn.classList.remove('bg-slate-800/80', 'border-white/10');
+                clickedBtn.classList.add('bg-rose-600/80', 'border-rose-300');
+                feedbackBox.classList.add('bg-rose-500/20', 'border-rose-400/40');
+                feedbackText.innerHTML = '<span class="text-rose-300"><i class="fa-solid fa-circle-xmark mr-1"></i>ผิดครับ!</span> เฉลยคือ "' + correctSong.title + '" - ' + correctSong.artist;
+            }
+        }
+        function nextQuestion() {
+            audioPlayer.pause(); updatePlayUI(false);
+            currentQuestionIndex++;
+            if (currentQuestionIndex < totalQuestions) loadQuestion(); else showResult();
+        }
+        function showResult() {
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('final-total').textContent = totalQuestions;
+            const msg = document.getElementById('result-message');
+            if (score >= 9) msg.textContent = 'สุดยอด! คุณคือเซียนเพลงตัวจริง';
+            else if (score >= 6) msg.textContent = 'เก่งมาก! ฟังเพลงเยอะเหมือนกันนะเนี่ย';
+            else msg.textContent = 'ไม่เป็นไรนะ ลองเล่นใหม่อีกสักรอบ!';
+        }
+        function goHome() {
+            audioPlayer.pause(); updatePlayUI(false);
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('loading-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+    <\/script>
+</body>
+</html>`;
+
+        // โค้ดเกมที่ 2: เกมทายปัญหา (code_artifact.html)
+        const QUIZ_GAME_HTML = `<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เกมทายปัญหาพาเพลิน</title>
+    <script src="https://cdn.tailwindcss.com"><\/script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"><\/script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Kanit', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; margin: 0; display: flex; align-items: center; justify-content: center; overflow-x: hidden; }
+        .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25); }
+        .btn-option { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1); }
+        .btn-option:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1); }
+        .btn-option:active:not(:disabled) { transform: translateY(1px); }
+        .fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="p-3 sm:p-6">
+    <div class="w-full max-w-2xl glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 border-b border-gray-200 pb-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md"><i class="fa-solid fa-brain text-lg"></i></div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold text-gray-800 leading-tight">ทายปัญหาพาเพลิน</h1>
+                    <p class="text-xs text-gray-500">ระบบสุ่มคำถามไม่ซ้ำในคลัง</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2">
+                <div class="bg-gray-100 px-3 py-1.5 rounded-xl text-xs font-medium text-gray-600 flex items-center gap-1.5">
+                    <i class="fa-solid fa-database text-indigo-500"></i>
+                    <span>เหลือในคลัง: <strong id="remainingPoolCount" class="text-indigo-600">0</strong></span>
+                </div>
+            </div>
+        </div>
+        <div id="startScreen" class="text-center py-6 fade-in">
+            <div class="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center text-white shadow-xl"><i class="fa-solid fa-gamepad text-4xl"></i></div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-3">พร้อมทดสอบความรู้หรือยัง?</h2>
+            <p class="text-gray-600 mb-6 text-sm sm:text-base max-w-md mx-auto">ระบบจะสุ่มคำถามให้คุณรอบละ <span class="font-bold text-indigo-600">5 ข้อ</span> และรับรองว่า <span class="font-bold text-purple-600">จะไม่ซ้ำข้อเดิม</span> จนกว่าจะเล่นครบทุกข้อในคลัง!</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-3">
+                <button onclick="startGame()" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-lg shadow-lg hover:shadow-xl hover:scale-105 transition flex items-center justify-center gap-2"><i class="fa-solid fa-play"></i> เริ่มเล่นเกม</button>
+                <button onclick="resetHistoryModal()" class="px-5 py-4 rounded-2xl bg-gray-100 text-gray-600 font-semibold text-sm hover:bg-gray-200 transition flex items-center justify-center gap-2"><i class="fa-solid fa-rotate-left"></i> รีเซ็ตประวัติคำถาม</button>
+            </div>
+        </div>
+        <div id="quizScreen" class="hidden fade-in">
+            <div class="flex justify-between items-center text-sm font-semibold text-gray-600 mb-2">
+                <span>ข้อที่ <span id="currentQIndex" class="text-indigo-600">1</span> / <span id="totalQInRound">5</span></span>
+                <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full">คะแนน: <span id="currentScore">0</span></span>
+            </div>
+            <div class="w-full bg-gray-200 rounded-full h-2.5 mb-6 overflow-hidden"><div id="progressBar" class="bg-gradient-to-r from-indigo-500 to-purple-500 h-2.5 rounded-full transition-all duration-500" style="width: 20%;"></div></div>
+            <div class="flex justify-between items-center mb-3"><span id="questionCategory" class="text-xs font-semibold px-3 py-1 rounded-full bg-purple-100 text-purple-700">หมวดหมู่</span></div>
+            <div class="bg-indigo-50/70 border border-indigo-100 rounded-2xl p-5 sm:p-6 mb-6 min-h-[110px] flex items-center"><h3 id="questionText" class="text-lg sm:text-xl font-semibold text-gray-800 leading-relaxed">กำลังโหลดคำถาม...</h3></div>
+            <div id="optionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6"></div>
+            <div id="feedbackBox" class="hidden rounded-2xl p-4 mb-5 border text-sm sm:text-base fade-in">
+                <div class="flex items-start gap-3">
+                    <div id="feedbackIcon" class="mt-0.5 text-xl"></div>
+                    <div class="flex-1"><p id="feedbackTitle" class="font-bold mb-1"></p><p id="feedbackExplanation" class="text-gray-700 text-sm"></p></div>
+                </div>
+            </div>
+            <div class="flex justify-end"><button id="nextBtn" onclick="nextQuestion()" class="hidden px-6 py-3 rounded-xl bg-indigo-600 text-white font-bold shadow-md hover:bg-indigo-700 transition flex items-center gap-2">ข้อต่อไป <i class="fa-solid fa-arrow-right"></i></button></div>
+        </div>
+        <div id="resultScreen" class="hidden text-center py-6 fade-in">
+            <div id="resultTrophy" class="w-24 h-24 mx-auto mb-4 rounded-full bg-yellow-100 text-yellow-500 flex items-center justify-center text-5xl shadow-inner"><i class="fa-solid fa-trophy"></i></div>
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">จบเกมแล้ว!</h2>
+            <p id="resultMessage" class="text-gray-600 mb-6 text-base"></p>
+            <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6 mb-8 max-w-xs mx-auto">
+                <p class="text-sm text-gray-500 mb-1">คะแนนที่คุณทำได้</p>
+                <div class="text-5xl font-extrabold text-indigo-600"><span id="finalScore">0</span><span class="text-2xl text-gray-400"> / <span id="finalTotal">5</span></span></div>
+            </div>
+            <div class="flex flex-col sm:flex-row justify-center gap-3">
+                <button onclick="startGame()" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2"><i class="fa-solid fa-play"></i> เล่นรอบใหม่ (คำถามไม่ซ้ำ)</button>
+                <button onclick="goHome()" class="px-6 py-3.5 rounded-2xl bg-gray-100 text-gray-700 font-semibold hover:bg-gray-200 transition">กลับหน้าแรก</button>
+            </div>
+        </div>
+        <div id="customModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+            <div class="bg-white rounded-2xl p-6 max-w-sm w-full shadow-2xl fade-in">
+                <h3 id="modalTitle" class="text-lg font-bold text-gray-800 mb-2">แจ้งเตือน</h3>
+                <p id="modalText" class="text-gray-600 text-sm mb-6"></p>
+                <div class="flex justify-end gap-2">
+                    <button id="modalCancelBtn" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-gray-100 text-gray-700 text-sm font-semibold hover:bg-gray-200">ยกเลิก</button>
+                    <button id="modalConfirmBtn" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">ตกลง</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const QUESTION_BANK = [
+            { id: 1, category: "ความรู้รอบตัว", question: "ดาวเคราะห์ดวงใดในระบบสุริยะที่อยู่ใกล้ดวงอาทิตย์มากที่สุด?", options: ["ดาวศุกร์", "ดาวพุธ", "ดาวอังคาร", "โลก"], answer: 1, explanation: "ดาวพุธอยู่ใกล้ดวงอาทิตย์มากที่สุด และเป็นดาวเคราะห์ที่เล็กที่สุดในระบบสุริยะ" },
+            { id: 2, category: "ภูมิศาสตร์", question: "แม่น้ำที่ยาวที่สุดในประเทศไทยคือแม่น้ำใด?", options: ["แม่น้ำเจ้าพระยา", "แม่น้ำโขง", "แม่น้ำชี", "แม่น้ำมูล"], answer: 2, explanation: "แม่น้ำชีเป็นแม่น้ำที่ไหลอยู่ภายในประเทศไทยที่มีความยาวที่สุด ประมาณ 765 กิโลเมตร" },
+            { id: 3, category: "วิทยาศาสตร์", question: "ก๊าซชนิดใดที่มีปริมาณมากที่สุดในชั้นบรรยากาศของโลก?", options: ["ออกซิเจน", "คาร์บอนไดออกไซด์", "ไนโตรเจน", "ไฮโดรเจน"], answer: 2, explanation: "ชั้นบรรยากาศของโลกประกอบด้วยก๊าซไนโตรเจนมากถึงประมาณ 78%" },
+            { id: 4, category: "สัตว์โลก", question: "สัตว์เลี้ยงลูกด้วยนมชนิดใดที่สามารถบินได้จริง?", options: ["กระรอกบิน", "ค้างคาว", "นกเพนกวิน", "บ่าง"], answer: 1, explanation: "ค้างคาวเป็นสัตว์เลี้ยงลูกด้วยนมเพียงชนิดเดียวที่สามารถกระพือปีกบินได้จริง" },
+            { id: 5, category: "ประวัติศาสตร์", question: "อาณาจักรใดถือเป็นราชธานีแห่งแรกของประเทศไทยตามประวัติศาสตร์กระแสหลัก?", options: ["อาณาจักรอยุธยา", "อาณาจักรสุโขทัย", "อาณาจักรธนบุรี", "อาณาจักรล้านนา"], answer: 1, explanation: "อาณาจักรสุโขทัยมักถูกกล่าวถึงว่าเป็นราชธานีแห่งแรกของไทย" },
+            { id: 6, category: "เทคโนโลยี", question: "อักษรย่อ AI ในวงการเทคโนโลยีย่อมาจากคำว่าอะไร?", options: ["Auto Internet", "Artificial Intelligence", "Advanced Interface", "Active Information"], answer: 1, explanation: "AI ย่อมาจาก Artificial Intelligence ซึ่งแปลว่า ปัญญาประดิษฐ์" },
+            { id: 7, category: "ร่างกายมนุษย์", question: "อวัยวะใดของมนุษย์ที่ทำหน้าที่สูบฉีดเลือดไปเลี้ยงทั่วร่างกาย?", options: ["ปอด", "ตับ", "หัวใจ", "ไต"], answer: 2, explanation: "หัวใจทำหน้าที่เป็นเหมือนปั๊มสูบฉีดเลือดไปเลี้ยงส่วนต่างๆ ของร่างกาย" },
+            { id: 8, category: "ความรู้รอบตัว", question: "สีรุ้งกินน้ำมีทั้งหมดกี่สี?", options: ["5 สี", "6 สี", "7 สี", "8 สี"], answer: 2, explanation: "รุ้งกินน้ำมี 7 สี ได้แก่ ม่วง คราม น้ำเงิน เขียว เหลือง แสด แดง" },
+            { id: 9, category: "ภูมิศาสตร์โลก", question: "ประเทศใดมีขนาดพื้นที่ใหญ่ที่สุดในโลก?", options: ["จีน", "สหรัฐอเมริกา", "แคนาดา", "รัสเซีย"], answer: 3, explanation: "ประเทศรัสเซียมีพื้นที่ใหญ่ที่สุดในโลก ครอบคลุมทั้งทวีปยุโรปและเอเชีย" },
+            { id: 10, category: "วิทยาศาสตร์", question: "น้ำบริสุทธิ์จะเดือดกลายเป็นไอที่อุณหภูมิกี่องศาเซลเซียส (ที่ระดับน้ำทะเล)?", options: ["80 องศา", "90 องศา", "100 องศา", "120 องศา"], answer: 2, explanation: "จุดเดือดของน้ำที่ความดันบรรยากาศปกติคือ 100 องศาเซลเซียส" },
+            { id: 11, category: "ภาษาและวรรณคดี", question: "ใครคือผู้ประพันธ์วรรณคดีเรื่อง พระอภัยมณี?", options: ["สุนทรภู่", "ศรีปราชญ์", "เจ้าพระยาพระคลัง (หน)", "ร.2"], answer: 0, explanation: "พระอภัยมณีเป็นผลงานชิ้นเอกของพระสุนทรโวหาร หรือ สุนทรภู่" },
+            { id: 12, category: "ภูมิศาสตร์โลก", question: "มหาสมุทรใดที่มีขนาดใหญ่และลึกที่สุดในโลก?", options: ["มหาสมุทรแอตแลนติก", "มหาสมุทรอินเดีย", "มหาสมุทรแปซิฟิก", "มหาสมุทรอาร์กติก"], answer: 2, explanation: "มหาสมุทรแปซิฟิกมีพื้นที่กว้างใหญ่ที่สุด และมีร่องลึกก้นสมุทรมาเรียนาที่ลึกที่สุดในโลก" },
+            { id: 13, category: "สัตว์โลก", question: "สัตว์ชนิดใดได้ชื่อว่าวิ่งเร็วที่สุดบนบก?", options: ["สิงโต", "เสือชีตาห์", "ม้าแข่ง", "เสือดาว"], answer: 1, explanation: "เสือชีตาห์สามารถวิ่งทำความเร็วสูงสุดได้มากกว่า 100 กิโลเมตรต่อชั่วโมง" },
+            { id: 14, category: "ดาราศาสตร์", question: "โลกหมุนรอบตัวเองครบ 1 รอบ ใช้เวลานานเท่าใด?", options: ["12 ชั่วโมง", "24 ชั่วโมง", "30 วัน", "365 วัน"], answer: 1, explanation: "โลกหมุนรอบตัวเองครบ 1 รอบใช้เวลา 24 ชั่วโมง หรือ 1 วัน ทำให้เกิดกลางวันและกลางคืน" },
+            { id: 15, category: "คณิตศาสตร์", question: "ผลบวกของมุมภายในของรูปสามเหลี่ยมเท่ากับกี่องศา?", options: ["90 องศา", "180 องศา", "270 องศา", "360 องศา"], answer: 1, explanation: "มุมภายในทั้งสามมุมของรูปสามเหลี่ยมทุกรูปรวมกันจะเท่ากับ 180 องศาเสมอ" },
+            { id: 16, category: "อาหารและโภชนาการ", question: "วิตามินใดที่ได้จากแสงแดดอ่อนๆ ในตอนเช้า?", options: ["วิตามิน A", "วิตามิน B", "วิตามิน C", "วิตามิน D"], answer: 3, explanation: "ร่างกายสามารถสังเคราะห์วิตามิน D ได้เมื่อผิวหนังได้รับแสงแดดอ่อนๆ" },
+            { id: 17, category: "กีฬา", question: "กีฬาฟุตบอลมีผู้เล่นลงสนามฝ่ายละกี่คน?", options: ["9 คน", "10 คน", "11 คน", "12 คน"], answer: 2, explanation: "กีฬาฟุตบอลมาตรฐานมีผู้เล่นในสนามฝ่ายละ 11 คน รวมผู้รักษาประตู" },
+            { id: 18, category: "ความรู้รอบตัว", question: "สกุลเงินของประเทศญี่ปุ่นคืออะไร?", options: ["วอน", "หยวน", "เยน", "ดอลลาร์"], answer: 2, explanation: "ญี่ปุ่นใช้สกุลเงิน เยน (JPY)" },
+            { id: 19, category: "ธรรมชาติ", question: "พืชใช้แก๊สชนิดใดในการสังเคราะห์ด้วยแสง?", options: ["ออกซิเจน", "คาร์บอนไดออกไซด์", "ไนโตรเจน", "มีเทน"], answer: 1, explanation: "พืชดูดซับแก๊สคาร์บอนไดออกไซด์และน้ำมาใช้ในการสังเคราะห์ด้วยแสง แล้วปล่อยออกซิเจนออกมา" },
+            { id: 20, category: "เทคโนโลยี", question: "บริษัทใดเป็นผู้ผลิตสมาร์ตโฟน iPhone?", options: ["Samsung", "Google", "Apple", "Microsoft"], answer: 2, explanation: "iPhone เป็นผลิตภัณฑ์สมาร์ตโฟนชื่อดังที่พัฒนาและจำหน่ายโดยบริษัท Apple" }
+        ];
+        const STORAGE_KEY = 'thai_quiz_used_ids_v1';
+        let usedQuestionIds = [], roundLength = 5, currentRoundQuestions = [], currentIndex = 0, score = 0, isAnswered = false;
+        let sfxReady = false, soundSynth = null;
+        async function initAudioContext() {
+            if (sfxReady) return;
+            try { await Tone.start(); soundSynth = new Tone.PolySynth(Tone.Synth).toDestination(); soundSynth.volume.value = -8; sfxReady = true; } catch (e) {}
+        }
+        function playCorrectSound() { if (sfxReady && soundSynth) soundSynth.triggerAttackRelease(["C5", "E5", "G5"], "8n"); }
+        function playWrongSound() { if (sfxReady && soundSynth) soundSynth.triggerAttackRelease(["E3", "Eb3"], "4n"); }
+        function playVictorySound() {
+            if (!sfxReady || !soundSynth) return;
+            const now = Tone.now();
+            soundSynth.triggerAttackRelease("C5", "8n", now); soundSynth.triggerAttackRelease("E5", "8n", now + 0.12);
+            soundSynth.triggerAttackRelease("G5", "8n", now + 0.24); soundSynth.triggerAttackRelease("C6", "4n", now + 0.36);
+        }
+        function loadUsedIds() {
+            try { const stored = localStorage.getItem(STORAGE_KEY); usedQuestionIds = stored ? JSON.parse(stored) : []; } catch (e) { usedQuestionIds = []; }
+            updateRemainingUI();
+        }
+        function saveUsedIds() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(usedQuestionIds)); } catch (e) {} updateRemainingUI(); }
+        function updateRemainingUI() { document.getElementById('remainingPoolCount').textContent = QUESTION_BANK.filter(q => !usedQuestionIds.includes(q.id)).length; }
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+            return arr;
+        }
+        async function startGame() {
+            await initAudioContext(); loadUsedIds();
+            let available = QUESTION_BANK.filter(q => !usedQuestionIds.includes(q.id));
+            if (available.length < roundLength) {
+                if (available.length === 0) { usedQuestionIds = []; saveUsedIds(); available = [...QUESTION_BANK]; }
+                else { roundLength = Math.min(roundLength, available.length); }
+            }
+            currentRoundQuestions = shuffleArray(available).slice(0, roundLength);
+            currentIndex = 0; score = 0;
+            currentRoundQuestions.forEach(q => { if (!usedQuestionIds.includes(q.id)) usedQuestionIds.push(q.id); });
+            saveUsedIds();
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+            document.getElementById('totalQInRound').textContent = currentRoundQuestions.length;
+            showQuestion();
+        }
+        function showQuestion() {
+            isAnswered = false;
+            const q = currentRoundQuestions[currentIndex];
+            document.getElementById('currentQIndex').textContent = currentIndex + 1;
+            document.getElementById('currentScore').textContent = score;
+            document.getElementById('questionCategory').textContent = q.category;
+            document.getElementById('questionText').textContent = q.question;
+            document.getElementById('progressBar').style.width = ((currentIndex / currentRoundQuestions.length) * 100) + '%';
+            document.getElementById('feedbackBox').classList.add('hidden');
+            document.getElementById('nextBtn').classList.add('hidden');
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            const labels = ['ก', 'ข', 'ค', 'ง'];
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-option w-full text-left p-4 rounded-2xl bg-white border-2 border-gray-200 hover:border-indigo-400 text-gray-800 font-medium flex items-center gap-3';
+                btn.innerHTML = '<span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 font-bold flex items-center justify-center shrink-0">' + labels[idx] + '</span><span class="leading-snug">' + opt + '</span>';
+                btn.onclick = () => selectAnswer(idx, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+        function selectAnswer(selectedIdx, clickedBtn) {
+            if (isAnswered) return;
+            isAnswered = true;
+            const q = currentRoundQuestions[currentIndex];
+            const isCorrect = selectedIdx === q.answer;
+            document.getElementById('optionsContainer').querySelectorAll('button').forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === q.answer) {
+                    btn.className = 'btn-option w-full text-left p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-500 text-emerald-800 font-semibold flex items-center gap-3';
+                    btn.querySelector('span').className = 'w-8 h-8 rounded-lg bg-emerald-500 text-white font-bold flex items-center justify-center shrink-0';
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.className = 'btn-option w-full text-left p-4 rounded-2xl bg-rose-50 border-2 border-rose-500 text-rose-800 font-semibold flex items-center gap-3';
+                    btn.querySelector('span').className = 'w-8 h-8 rounded-lg bg-rose-500 text-white font-bold flex items-center justify-center shrink-0';
+                } else { btn.classList.add('opacity-50'); }
+            });
+            const feedbackBox = document.getElementById('feedbackBox');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackTitle = document.getElementById('feedbackTitle');
+            if (isCorrect) {
+                score++; document.getElementById('currentScore').textContent = score; playCorrectSound();
+                feedbackBox.className = 'rounded-2xl p-4 mb-5 border bg-emerald-50 border-emerald-200 text-emerald-900 fade-in';
+                feedbackIcon.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-500"></i>';
+                feedbackTitle.textContent = 'ถูกต้องนะคร้าบ! เก่งมาก';
+            } else {
+                playWrongSound();
+                feedbackBox.className = 'rounded-2xl p-4 mb-5 border bg-rose-50 border-rose-200 text-rose-900 fade-in';
+                feedbackIcon.innerHTML = '<i class="fa-solid fa-circle-xmark text-rose-500"></i>';
+                feedbackTitle.textContent = 'ยังไม่ถูกครับ คำตอบที่ถูกคือ "' + q.options[q.answer] + '"';
+            }
+            document.getElementById('feedbackExplanation').textContent = q.explanation;
+            feedbackBox.classList.remove('hidden');
+            const nextBtn = document.getElementById('nextBtn');
+            nextBtn.innerHTML = (currentIndex + 1 === currentRoundQuestions.length) ? 'ดูสรุปคะแนน <i class="fa-solid fa-flag-checkered"></i>' : 'ข้อต่อไป <i class="fa-solid fa-arrow-right"></i>';
+            nextBtn.classList.remove('hidden');
+            document.getElementById('progressBar').style.width = (((currentIndex + 1) / currentRoundQuestions.length) * 100) + '%';
+        }
+        function nextQuestion() { currentIndex++; if (currentIndex < currentRoundQuestions.length) showQuestion(); else showResult(); }
+        function showResult() {
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.remove('hidden');
+            const total = currentRoundQuestions.length;
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('finalTotal').textContent = total;
+            const ratio = score / total;
+            let msg = "";
+            if (ratio === 1) msg = "สุดยอดอัจฉริยะ! ตอบถูกทุกข้อเลย";
+            else if (ratio >= 0.7) msg = "เก่งมากครับ มีความรู้รอบตัวดีเยี่ยม!";
+            else if (ratio >= 0.4) msg = "ทำได้ดีแล้ว ลองเล่นรอบใหม่เพื่อฝึกเพิ่มเติมนะ";
+            else msg = "ไม่เป็นไรครับ สนุกกับการเรียนรู้ ลองใหม่อีกครั้งนะ!";
+            document.getElementById('resultMessage').textContent = msg;
+            playVictorySound();
+        }
+        function goHome() {
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('startScreen').classList.remove('hidden');
+            updateRemainingUI();
+        }
+        function resetHistoryModal() {
+            document.getElementById('modalTitle').textContent = 'รีเซ็ตประวัติคำถาม?';
+            document.getElementById('modalText').textContent = 'ระบบจะล้างประวัติคำถามที่คุณเคยเล่นไปแล้วทั้งหมด ทำให้สามารถสุ่มเจอคำถามทั้ง 20 ข้อได้ใหม่อีกครั้ง';
+            document.getElementById('modalConfirmBtn').onclick = () => { usedQuestionIds = []; saveUsedIds(); closeModal(); };
+            document.getElementById('customModal').classList.remove('hidden');
+        }
+        function closeModal() { document.getElementById('customModal').classList.add('hidden'); }
+        window.onload = function () { loadUsedIds(); };
+    <\/script>
+</body>
+</html>`;
+
+        // เปิดหน้าต่างเกมคั่นเวลา
+        function openGameModal(type) {
+            const modal = document.getElementById('game-modal');
+            const title = document.getElementById('game-modal-title');
+            const iframe = document.getElementById('game-iframe');
+            if (type === 'music') {
+                title.innerHTML = '<i class="fa-solid fa-music"></i> <span>เกมทายเพลงฮิต</span>';
+                iframe.srcdoc = MUSIC_GAME_HTML;
+            } else {
+                title.innerHTML = '<i class="fa-solid fa-brain"></i> <span>เกมทายปัญหาพาเพลิน</span>';
+                iframe.srcdoc = QUIZ_GAME_HTML;
+            }
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // ปิดหน้าต่างเกมคั่นเวลาและหยุดเสียง
+        function closeGameModal() {
+            const modal = document.getElementById('game-modal');
+            const iframe = document.getElementById('game-iframe');
+            iframe.srcdoc = '';
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
         }
     </script>
 </body>
